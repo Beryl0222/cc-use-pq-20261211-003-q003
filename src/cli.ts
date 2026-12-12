@@ -7,6 +7,7 @@ import { dispatch, issueDispatch, verifyDispatch } from "./office/dispatch.js";
 import { press, issuePress, verifyPress } from "./office/press.js";
 
 import { kioskCards, issueKiosk, verifyKiosk, lookup } from "./office/kiosk.js";
+import { shuttleCards, issueShuttle, verifyShuttle, board } from "./office/shuttle.js";
 import { reprint, issueReprint, verifyReprint } from "./office/reprint.js";
 
 import { issuePhysical, physical } from "./office/physical.js";
@@ -137,6 +138,26 @@ async function main(argv: string[]) {
       const at = number("at");
       return finish(() => lookup(archive, kiosk, route, at));
     }
+    case "shuttle":
+    case "issue-shuttle":
+    case "verify-shuttle": {
+      const report = file("report"), request = file("request");
+      if (command === "issue-shuttle") {
+        const out = file("out");
+        return finish(() => issueShuttle(report, request, out));
+      }
+      if (command === "verify-shuttle") {
+        const saved = file("archive");
+        return finish(() => verifyShuttle(report, request, saved));
+      }
+      return finish(() => shuttleCards(report, request));
+    }
+    case "board": {
+      const archive = file("archive");
+      const shuttle = id(take("shuttle"), "shuttle"), route = id(take("route"), "route");
+      const at = number("at");
+      return finish(() => board(archive, shuttle, route, at));
+    }
     case "reprint":
     case "issue-reprint":
     case "verify-reprint": {
@@ -170,6 +191,8 @@ async function main(argv: string[]) {
         dispatch: "--report FILE --printed FILE --receipts FILE --at MINUTE",
         kiosk: "--report FILE --request FILE",
         lookup: "--archive FILE --kiosk ID --route ROUTE --at MINUTE",
+        shuttle: "--report FILE --request FILE",
+        board: "--archive FILE --shuttle ID --route ROUTE --at MINUTE",
         backlog: "--report FILE --staffing FILE",
         reprint: "--before FILE --after FILE --inventory FILE",
       }));

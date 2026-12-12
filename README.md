@@ -11,4 +11,4 @@
 
 `npm test` 验证合同；`npm run build` 编译；`npm run acceptance` 走一遍两份折页的出具和复验。构建后用 `npm run village-foldout -- help` 查看参数。 `preview` 与 `issue` 的输入例见 `tests/fixtures.ts`。
 
-`issue`、`verify`、`read` 处理冻结折页。 `evidence` 回读原文帧，`compare` 比较版差。 `press` 核纸页，`physical` 核交付文件，`dispatch` 核各站的独立收领。 `backlog` 找待审材料，`kiosk` 生成领取时段，`reprint` 根据实际库存安排受影响印件。带 `issue-` 的命令各自保存一个新文件，拒绝覆盖。
+`issue`、`verify`、`read` 处理冻结折页。 `evidence` 回读原文帧，`compare` 比较版差。 `press` 核纸页，`physical` 核交付文件，`dispatch` 核各站的独立收领。 `backlog` 找待审材料，`kiosk` 生成领取时段，`shuttle` 为多组参观找出都能到达的同一班散场接驳并备卡，`board` 按归档核对某班次的乘车卡，`reprint` 根据实际库存安排受影响印件。带 `issue-` 的命令各自保存一个新文件，拒绝覆盖。
